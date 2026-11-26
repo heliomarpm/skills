@@ -1,6 +1,11 @@
 ---
 name: sk-tech-angular
 description: "Orienta Angular moderno com Signals (signal, computed, linkedSignal, inputs/outputs), standalone, OnPush, novo control flow, RxJS interop e testes. Use para componentes, serviços reativos, rotas ou migração para signals. NÃO use para tokens/WCAG (sk-design-system), tipagem geral (sk-tech-typescript) nem rotas/actions de servidor (sk-tech-nodejs, sk-sql)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(ng test *), Bash(ng build *), Bash(ng lint *), Bash(npx tsc *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run build *)
 ---
 

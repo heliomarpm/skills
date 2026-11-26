@@ -1,6 +1,11 @@
 ---
 name: sk-tech-java
 description: "Orienta Java moderno e Spring Boot 3: Virtual Threads, records, tipos selados, Spring Data JPA sem N+1 (LAZY, EntityGraph, projeções, queries com índices), transações, Problem Details e testes. Use para APIs Spring Boot ou JPA. NÃO use para SQL avançado (sk-sql), OpenAPI (sk-api-design) nem segurança em profundidade (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(mvn test *), Bash(mvn verify *), Bash(./mvnw test *), Bash(./mvnw verify *), Bash(gradle test *), Bash(gradle check *), Bash(./gradlew test *), Bash(./gradlew check *)
 ---
 

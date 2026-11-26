@@ -1,6 +1,11 @@
 ---
 name: sk-sql
 description: "Orienta modelagem relacional, SQL performático com índices obrigatórios, transações, migrações seguras e NoSQL/Redis em referência de apoio. Use para modelar banco, queries, índices, migrations, MongoDB ou Redis. NÃO use para ORMs da stack (sk-tech-*), OpenAPI (sk-api-design) nem arquitetura (sk-system-design)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

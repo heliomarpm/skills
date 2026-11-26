@@ -1,6 +1,11 @@
 ---
 name: sk-tech-react-native
 description: "Orienta React Native e Expo: New Architecture, navegação tipada, listas virtualizadas (FlashList), armazenamento seguro, a11y mobile, persistência local SQLite com índices e testes. Use para telas, estado ou performance no app RN. NÃO use para React web (sk-tech-react), tipagem (sk-tech-typescript) nem tokens/WCAG (sk-design-system)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx tsc *), Bash(npx jest *), Bash(npx eslint *), Bash(npx expo-doctor *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *)
 ---
 

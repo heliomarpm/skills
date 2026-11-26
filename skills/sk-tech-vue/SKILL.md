@@ -1,6 +1,11 @@
 ---
 name: sk-tech-vue
 description: "Orienta Vue 3 e TypeScript: script setup, Composition API tipada, defineModel, composables com cancelamento, Pinia, shallowRef/toRefs e testes. Use para componentes, composables ou estado em Vue 3. NÃO use para tokens/WCAG (sk-design-system), tipagem geral (sk-tech-typescript) nem rotas/actions de servidor com banco (sk-tech-nodejs, sk-sql)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx vue-tsc *), Bash(npx tsc *), Bash(npx vitest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: sk-tech-dotnet
 description: "Orienta C# e .NET moderno: nullable, records, EF Core eficiente (AsNoTracking, projeção, AsSplitQuery), queries performáticas com índices, async com CancellationToken, DI, BackgroundService, Polly v8 e Minimal APIs. Use para APIs ou acesso a dados .NET. NÃO use para SQL avançado (sk-sql), OpenAPI (sk-api-design) nem Auth (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(dotnet test *), Bash(dotnet build *), Bash(dotnet format *)
 ---
 

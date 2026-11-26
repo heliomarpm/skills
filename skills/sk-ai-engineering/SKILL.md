@@ -1,6 +1,11 @@
 ---
 name: sk-ai-engineering
 description: "Orienta engenharia com LLMs: saídas estruturadas validadas, tool calling/agentes seguros, RAG híbrido com filtro de permissões, evals, defesa contra prompt injection, confiabilidade e custo. Use para integrar LLMs, RAG ou agentes. NÃO use para AppSec geral (sk-security), OpenAPI (sk-api-design) nem mensageria (sk-system-design)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(pytest *), Bash(python -m pytest *), Bash(npm test *), Bash(npm run test *), Bash(npx vitest *)
 ---
 

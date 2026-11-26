@@ -1,6 +1,11 @@
 ---
 name: sk-spec
 description: "Orienta especificações no modelo Spec-Driven Development (SDD): requisitos, critérios Given/When/Then, dados e plano com aprovação obrigatória antes do código. Use ao especificar feature, SPEC.md ou mudança relevante de contrato/dados. NÃO use para bug simples, ajuste trivial nem refatoração interna."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git log *), Bash(git status *), Bash(git ls-files *)
 ---
 

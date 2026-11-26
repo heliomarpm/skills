@@ -1,6 +1,11 @@
 ---
 name: sk-code-review
 description: "Revisa código, diffs e PRs em dois eixos (escopo/spec e engenharia/segurança) com severidades, evidências e correções acionáveis. Somente leitura. Use para 'revise o PR/diff', 'code review' ou 'audite este módulo'. NÃO use para saúde 360° do repo (sk-assessment), corrigir bugs (sk-debug) nem refatorar (sk-refactor)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git status *), Bash(git show *), Bash(git rev-parse *), Bash(git branch *), Bash(git symbolic-ref *), Bash(git merge-base *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr checks *), Agent
 ---
 

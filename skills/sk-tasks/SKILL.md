@@ -1,6 +1,11 @@
 ---
 name: sk-tasks
 description: "Gerencia o backlog vivo em TASKS.md: planeja, cria, decompõe, atualiza, audita contra o código, refina prontidão (DoR) e arquiva tarefas ligadas às specs. Use ao tratar de tarefas, backlog, TASKS.md ou registrar pendências. NÃO use para pedidos de código sem gestão de backlog."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

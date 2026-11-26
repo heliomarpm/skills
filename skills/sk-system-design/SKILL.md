@@ -1,6 +1,11 @@
 ---
 name: sk-system-design
 description: "Orienta arquitetura de sistemas: começar simples, quando distribuir, trade-offs, mensageria (Outbox, inbox, saga), resiliência, cache, modos de falha e diagramas C4 (Mermaid). Use para projetar/escalar/revisar arquitetura. NÃO use para registrar ADR (sk-adr), OpenAPI (sk-api-design), SQL (sk-sql), CI/CD (sk-devops) nem specs (sk-spec)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

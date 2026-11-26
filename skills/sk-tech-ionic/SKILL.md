@@ -1,6 +1,11 @@
 ---
 name: sk-tech-ionic
 description: "Orienta Ionic 7/8 + Capacitor (iOS, Android e Web): ciclo ionView*, standalone, Shadow DOM/::part, plugins nativos, permissões, armazenamento seguro, SQLite offline com índices e testes. Use para apps híbridos Ionic. NÃO use para reatividade base (sk-tech-angular/react/vue), tipagem (sk-tech-typescript) nem tokens/WCAG (sk-design-system)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx cap doctor *), Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
 

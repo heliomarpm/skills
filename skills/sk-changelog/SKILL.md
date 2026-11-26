@@ -1,6 +1,11 @@
 ---
 name: sk-changelog
 description: "ATIVAÇÃO EXPLÍCITA: cria ou atualiza o CHANGELOG.md (Keep a Changelog + SemVer) a partir de tags e commits, preservando versões publicadas e detectando release automatizada. Use somente quando pedido para o CHANGELOG. NÃO use para README (sk-readme) nem para publicar tags/releases (sk-git, sk-devops)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git log *), Bash(git describe *), Bash(git tag -l *), Bash(git tag --list *), Bash(git for-each-ref *), Bash(git rev-list *), Bash(git remote *), Bash(git diff *), Bash(git show *), Bash(git status *), Bash(npx markdownlint-cli *)
 ---

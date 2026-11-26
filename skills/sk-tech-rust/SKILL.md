@@ -1,6 +1,11 @@
 ---
 name: sk-tech-rust
 description: "Orienta Rust idiomático: ownership/borrowing, erros com thiserror/anyhow sem unwrap em produção, tokio assíncrono estruturado, axum/actix, sqlx/Diesel performático com índices, clippy e cargo audit. Use para serviços ou CLIs em Rust. NÃO use para modelagem SQL (sk-sql), OpenAPI (sk-api-design) nem segurança geral (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(cargo test *), Bash(cargo check *), Bash(cargo build *), Bash(cargo clippy *), Bash(cargo fmt --check *), Bash(cargo audit)
 ---
 

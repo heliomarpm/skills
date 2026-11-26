@@ -32,17 +32,31 @@ def strip_non_prose_links(md: str) -> str:
     return md
 
 
-def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | None:
+def parse_frontmatter(text: str) -> tuple[dict[str, str], dict[str, str], str] | None:
     match = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not match:
         return None
     fm_raw, body = match.group(1), match.group(2)
     fm: dict[str, str] = {}
+    metadata: dict[str, str] = {}
+    current_block: str | None = None
     for line in fm_raw.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line[0] in (" ", "\t"):
+            if current_block == "metadata" and ":" in line:
+                k, v = line.split(":", 1)
+                metadata[k.strip()] = v.strip().strip('"').strip("'")
+            continue
         if ":" in line:
             k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip().strip('"').strip("'")
-    return fm, body
+            key = k.strip()
+            val = v.strip().strip('"').strip("'")
+            fm[key] = val
+            current_block = key if val == "" else None
+        else:
+            current_block = None
+    return fm, metadata, body
 
 
 def split_h2_sections(body: str) -> list[tuple[str, str]]:
@@ -312,7 +326,7 @@ def validate() -> int:
         if not parsed:
             errors.append(f"[{skill}] Frontmatter YAML invalido ou nao inicia com ---\\n.")
             continue
-        fm, body = parsed
+        fm, metadata, body = parsed
 
         if fm.get("name") != skill:
             errors.append(f"[{skill}] Campo 'name' ({fm.get('name')!r}) diverge da pasta.")
@@ -334,6 +348,19 @@ def validate() -> int:
         elif "ATIVAÇÃO EXPLÍCITA:" not in desc:
             errors.append(
                 f"[{skill}] Possui disable-model-invocation: true mas falta 'ATIVAÇÃO EXPLÍCITA:' na description."
+            )
+
+        if not fm.get("license"):
+            errors.append(f"[{skill}] Campo 'license' ausente ou vazio no frontmatter.")
+
+        for meta_key in ("author", "version", "repository"):
+            if not metadata.get(meta_key):
+                errors.append(f"[{skill}] Campo 'metadata.{meta_key}' ausente ou vazio no frontmatter.")
+
+        meta_version = metadata.get("version", "")
+        if meta_version and not re.match(r"^\d+\.\d+(?:\.\d+)?$", meta_version):
+            errors.append(
+                f"[{skill}] 'metadata.version' ({meta_version!r}) deve seguir formato 'X.Y' ou 'X.Y.Z'."
             )
 
         # 2. Rules & Signature check

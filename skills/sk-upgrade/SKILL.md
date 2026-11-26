@@ -1,6 +1,11 @@
 ---
 name: sk-upgrade
 description: "ATIVAÇÃO EXPLÍCITA: planeja e executa upgrades de versões major de frameworks, runtimes e bibliotecas com matriz de EOL e breaking changes, saltos incrementais, codemods, rollback e circuit breaker. Use para migrar versão major ou remediar CVE com quebra. NÃO use para refatorar sem troca de versão (sk-refactor) nem CI/CD (sk-devops)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(npm outdated), Bash(npm audit), Bash(npm test *), Bash(npm run test *), Bash(npm run build *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(pnpm outdated), Bash(pnpm audit), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run build *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(dotnet list * --outdated), Bash(dotnet list * --vulnerable), Bash(dotnet build *), Bash(dotnet test *), Bash(mvn test *), Bash(./mvnw test *), Bash(gradle test *), Bash(./gradlew test *), Bash(go test *), Bash(go vet *), Bash(go build *), Bash(pytest *), Bash(python -m pytest *), Bash(uv run pytest *), Bash(pip-audit), Bash(composer outdated), Bash(composer audit), Bash(composer test *), Bash(flutter test *), Bash(flutter analyze *), Bash(dart pub outdated), Bash(cargo check *), Bash(cargo test *), Bash(cargo clippy *), Bash(cargo audit)
 ---

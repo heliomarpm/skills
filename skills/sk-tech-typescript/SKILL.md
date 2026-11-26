@@ -1,6 +1,11 @@
 ---
 name: sk-tech-typescript
 description: "Orienta TypeScript rigoroso em qualquer stack: tsconfig strict, zero any, uniões discriminadas com never, validação de fronteira com schemas, branded types, erros tipados e lint. Use para tipagem, generics ou migrar para strict. NÃO use para detalhes de UI (sk-tech-react/vue/angular) nem runtime Node (sk-tech-nodejs)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
 

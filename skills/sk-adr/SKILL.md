@@ -1,6 +1,11 @@
 ---
 name: sk-adr
 description: "Registra e mantém decisões arquiteturais como ADRs: contexto, alternativas reais, trade-offs, ciclo de vida (Proposto, Aceito, Substituído) e ADRs retroativos. Use para 'crie um ADR', 'registre esta decisão' ou 'por que escolhemos X?'. NÃO use para explorar opções antes de decidir (sk-challenge), C4 (sk-system-design) nem specs (sk-spec)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git log *)
 ---
 

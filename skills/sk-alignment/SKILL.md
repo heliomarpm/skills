@@ -1,6 +1,11 @@
 ---
 name: sk-alignment
 description: "ATIVAÇÃO EXPLÍCITA: traduz spec, ADRs e PRD para linguagem não técnica para o cliente confirmar o entendimento antes da construção e registra suas respostas. Use somente quando pedido para gerar alinhamento ou apresentação ao cliente. NÃO use para escrever spec (sk-spec) nem questionar o plano (sk-challenge)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Grep, Glob
 ---

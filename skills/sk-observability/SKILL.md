@@ -1,6 +1,11 @@
 ---
 name: sk-observability
 description: "Orienta observabilidade e SRE: OpenTelemetry, SLIs/SLOs, alertas, probes, graceful shutdown, profiling, Web Vitals, testes de carga e post-mortems. Use para instrumentar, definir SLOs, k6/Web Vitals ou incidentes. NÃO use para corrigir bug no código (sk-debug), CI/CD (sk-devops) nem C4 (sk-system-design)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

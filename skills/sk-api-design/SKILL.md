@@ -1,6 +1,11 @@
 ---
 name: sk-api-design
 description: "Projeta e revisa contratos de API (OpenAPI 3.1 contract-first, AsyncAPI): REST, Problem Details (RFC 9457), idempotência, paginação por cursor, ETag, versionamento e webhooks assinados. Use para modelar ou revisar APIs/endpoints/webhooks. NÃO use para AuthN/AuthZ (sk-security), arquitetura (sk-system-design), SQL (sk-sql) nem controllers."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

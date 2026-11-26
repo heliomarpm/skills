@@ -325,6 +325,11 @@ Para propor uma nova skill dentro do padrão do catálogo, siga o [Guia de Autor
 ---
 name: sk-nome-da-skill
 description: "O que faz, gatilhos principais e 'NÃO use para ... (sk-...)' em até 360 caracteres."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Grep, Glob, Bash(comando específico *)
 disable-model-invocation: true   # somente em skills de ativação explícita (com "ATIVAÇÃO EXPLÍCITA:" na description)
 ---
@@ -342,6 +347,7 @@ disable-model-invocation: true   # somente em skills de ativação explícita (c
 
 Diretrizes:
 - **Orçamento de `description`**: máximo de **360 caracteres**, concentrando intenção, 3 a 5 gatilhos e exclusões claras.
+- **Identificação e versão própria**: todas as skills trazem `license: MIT` e `metadata` (`author`, `version` entre aspas independente da release do repositório e `repository`) com `0` tokens fixos adicionais.
 - **Ordem final obrigatória**: `Integrações` → `Armadilhas` (em lista, nunca tabela) → `Padrão de entrega` (última seção, iniciando pela Assinatura).
 - **Progressive disclosure**: modelos, referências extensas e scripts utilitários locais (sem dependências externas) vão para `references/`, `templates/`, `examples/` ou `scripts/`, sempre linkados no `SKILL.md` (zero arquivos órfãos).
 - **Autocontenção e neutralidade**: nenhuma skill referencia recursos fora do catálogo, caminhos fixos de cliente nem modelos proprietários específicos.

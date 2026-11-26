@@ -1,6 +1,11 @@
 ---
 name: sk-tech-php
 description: "Orienta PHP moderno (puro, Laravel, Symfony): strict_types, tipagem, enums/readonly, property hooks, PDO com prepared statements, queries performáticas com índices, sem N+1, PHPStan e PHPUnit/Pest. Use para código ou APIs PHP. NÃO use para SQL avançado (sk-sql), OpenAPI (sk-api-design) nem segurança em profundidade (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(composer test *), Bash(vendor/bin/phpunit *), Bash(vendor/bin/pest *), Bash(vendor/bin/phpstan *), Bash(vendor/bin/php-cs-fixer fix --dry-run *)
 ---
 

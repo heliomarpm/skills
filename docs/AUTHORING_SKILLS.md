@@ -37,6 +37,11 @@ O `SKILL.md` deve iniciar na linha 1 com `---` (em LF):
 ---
 name: sk-<nome>
 description: "O que faz + 3 a 5 gatilhos + 'NÃO use para ... (sk-...)'. Max 360 chars em linha unica."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true   # somente se a skill for de ativacao explicita
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
@@ -48,7 +53,10 @@ Regras obrigatórias do frontmatter:
    - **Máximo exato de 360 caracteres**, em **uma única linha** entre aspas duplas (os instaladores `install.ps1` e `install.sh` fazem parsing linha a linha).
    - Deve trazer o que faz, quando acionar e exclusões claras (`NÃO use para ...`) apontando para skills irmãs.
    - Se `disable-model-invocation: true` estiver presente, a `description` **deve começar** exatamente com `ATIVAÇÃO EXPLÍCITA: `.
-3. **`allowed-tools`**:
+3. **`license` e `metadata`**:
+   - Obrigatórios em todas as skills (`license: MIT` e `metadata` com `author`, `version` e `repository`).
+   - `metadata.version` deve ficar sempre entre aspas (`"1.0"`) e é **independente da versão de release do repositório** — atualize apenas quando a própria skill sofrer mudança relevante.
+4. **`allowed-tools`**:
    - Pré-aprove apenas leitura, edição (se a skill altera arquivos) e comandos específicos e previsíveis (ex.: `Bash(cargo test *)`, `Bash(npx vitest *)`).
    - **Nunca** use curingas amplos que executam código arbitrário (`Bash(npm run *)`, `Bash(npx *)`, `Bash(python *)`, `Bash(bash *)`).
    - Operações destrutivas ou que alteram o remoto (`git push`, `terraform apply`, `install` de pacotes externos, etc.) ficam **fora** de `allowed-tools` para sempre exigirem confirmação.

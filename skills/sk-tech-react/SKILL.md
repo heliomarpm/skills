@@ -1,6 +1,11 @@
 ---
 name: sk-tech-react
 description: "Orienta React e TypeScript (SPA, Next.js/Remix/RSC): componentes tipados, TanStack Query, Actions/hooks do React 19, SSR/Server Actions, desempenho medido e testes. Use para componentes, hooks ou SSR em React. NÃO use para tokens/WCAG (sk-design-system), tipagem (sk-tech-typescript) nem servidor Node/SQL (sk-tech-nodejs, sk-sql)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: sk-readme
 description: "ATIVAÇÃO EXPLÍCITA: cria ou atualiza o README.md a partir de evidências do repositório, preservando texto da equipe e sem inventar comandos. Use somente quando pedido para criar, atualizar ou revisar o README. NÃO use para CHANGELOG (sk-changelog), contexto de IAs (sk-discovery) nem contrato de API (sk-api-design)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git status *), Bash(git log *), Bash(git remote *), Bash(git branch *), Bash(git diff *), Bash(git ls-files *), Bash(npx markdownlint-cli *)
 ---

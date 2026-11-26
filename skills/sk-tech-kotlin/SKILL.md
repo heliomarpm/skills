@@ -1,6 +1,11 @@
 ---
 name: sk-tech-kotlin
 description: "Orienta Kotlin moderno (JVM Spring/Ktor e Android Jetpack Compose): null safety, sealed/data classes, Coroutines/Flow estruturados, Exposed/JPA/Room performático com índices e testes. Use para serviços ou apps em Kotlin. NÃO use para Java (sk-tech-java), modelagem SQL (sk-sql), OpenAPI (sk-api-design) nem segurança (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(gradle test *), Bash(gradle check *), Bash(./gradlew test *), Bash(./gradlew check *), Bash(./gradlew ktlintCheck *), Bash(./gradlew detekt *), Bash(mvn test *), Bash(./mvnw test *)
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: sk-design-system
 description: "Orienta design systems e UI acessível: tokens em 3 camadas, claro/escuro, WCAG 2.2 AA, composição, estados e Tailwind v4/shadcn em referência de apoio. Use para tokens, acessibilidade, Tailwind tokens ou padronizar UI. NÃO use para código da stack (sk-tech-react/vue/angular/flutter) nem lógica de negócio."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
 

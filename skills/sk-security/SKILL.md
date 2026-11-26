@@ -1,6 +1,11 @@
 ---
 name: sk-security
 description: "Audita e projeta segurança e privacidade (LGPD): OAuth2/PKCE, OIDC, JWT, BOLA/IDOR, injeções, criptografia, segredos, dependências e cabeçalhos web (OWASP). Use para revisar segurança, LGPD ou segredo vazado. NÃO use para OpenAPI (sk-api-design), CI/CD (sk-devops), upgrades major (sk-upgrade) nem diff geral (sk-code-review)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npm audit), Bash(npm audit --omit=dev), Bash(pnpm audit), Bash(pip-audit), Bash(pip-audit -r *), Bash(composer audit), Bash(dotnet list * --vulnerable), Bash(cargo audit), Bash(trivy fs *), Bash(gitleaks detect *)
 ---
 

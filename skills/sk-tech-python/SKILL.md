@@ -1,6 +1,11 @@
 ---
 name: sk-tech-python
 description: "Orienta Python moderno e tipado: type hints, Pydantic v2, dataclasses imutáveis, Decimal, asyncio (TaskGroup, timeouts), queries SQL/ORM performáticas com índices e uv/ruff/mypy/pytest. Use para scripts ou APIs Python. NÃO use para LLMs/RAG (sk-ai-engineering), SQL avançado (sk-sql) nem OpenAPI (sk-api-design)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(pytest *), Bash(python -m pytest *), Bash(ruff check *), Bash(ruff format --check *), Bash(mypy *), Bash(uv run pytest *), Bash(uv run ruff *), Bash(uv run mypy *)
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: sk-tech-nodejs
 description: "Orienta serviços Node.js modernos (TypeScript ou JavaScript puro e rotas Next/Nuxt): ESM, node:, validação de env/entrada, streams, AbortSignal, event loop, SQL performático com índices e graceful shutdown. Use para backend Node.js ou workers. NÃO use para tipagem TS (sk-tech-typescript), OpenAPI (sk-api-design) nem UI (sk-tech-react)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(node --test *), Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: sk-devops
 description: "Orienta contêineres, Kubernetes/Helm, CI/CD e IaC: Dockerfiles seguros, Compose, GitHub Actions (cache/OIDC), deploy/rollback, releases e Terraform. Use para Docker, Kubernetes, pipeline, deploy ou IaC. NÃO use para segurança da aplicação (sk-security), arquitetura (sk-system-design) nem código de negócio."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(docker build *), Bash(docker compose config *), Bash(docker-compose config *), Bash(terraform validate *), Bash(terraform fmt -check *), Bash(tflint *), Bash(hadolint *), Bash(actionlint *), Bash(trivy config *), Bash(trivy image *)
 ---
 

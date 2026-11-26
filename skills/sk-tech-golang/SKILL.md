@@ -1,6 +1,11 @@
 ---
 name: sk-tech-golang
 description: "Orienta Go idiomático: interfaces mínimas, context.Context em I/O, errgroup, erros com %w, net/http nativo, slog, graceful shutdown, queries SQL performáticas com índices e testes com -race. Use para serviços ou concorrência em Go. NÃO use para SQL avançado (sk-sql), OpenAPI (sk-api-design) nem pipelines (sk-devops)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(go test *), Bash(go build *), Bash(go vet *), Bash(gofmt -l *), Bash(golangci-lint *)
 ---
 

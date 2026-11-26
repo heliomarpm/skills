@@ -1,6 +1,11 @@
 ---
 name: sk-git
 description: "Orienta e executa fluxos Git com segurança: commits atômicos/Conventional Commits, branches, rebase/merge, conflitos, PRs e UTF-8/LF no Windows. Use para 'commit', 'abra PR', 'rebase', 'resolva conflito' ou histórico local. NÃO use para revisar código (sk-code-review) nem pipelines/releases automáticas (sk-devops)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git branch *), Bash(git switch *), Bash(git add *), Bash(git commit *), Bash(git fetch *), Bash(git rev-parse *), Bash(git merge-base *), Bash(git symbolic-ref *), Bash(git remote *), Bash(git reflog *), Bash(gh auth status), Bash(gh pr create *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr checks *), Bash(gh pr list *)
 ---
 

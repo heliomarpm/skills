@@ -1,6 +1,11 @@
 ---
 name: sk-challenge
 description: "Questiona planos, decisões ou ideias em árvore de decisão e rodadas com recomendação própria (ou explora caminhos alternativos antes de decidir). Use para 'me questione', 'stress-test', 'advogado do diabo' ou 'brainstorm'. NÃO use para esclarecer pedido simples (sk-spec), registrar ADR (sk-adr) nem implementar."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Grep, Glob, Agent
 ---
 

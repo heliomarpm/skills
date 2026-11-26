@@ -1,6 +1,11 @@
 ---
 name: sk-assessment
 description: "ATIVAÇÃO EXPLÍCITA: diagnóstico crítico 360° sem bajulação do repositório inteiro (arquitetura, clean code, performance, segurança, dados), poda de duplicidades e roadmap. Use somente quando o usuário pedir avaliação/health check do projeto. NÃO use para revisar diff/PR (sk-code-review) nem mapear contexto (sk-discovery)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git log *), Bash(git ls-files *), Bash(git status *), Bash(git shortlog *), Bash(git remote *), Bash(npm audit), Bash(npm outdated), Bash(pnpm audit), Bash(pnpm outdated), Bash(pip-audit), Bash(composer audit), Bash(dotnet list * --vulnerable), Bash(dotnet list * --outdated), Bash(cargo audit)
 ---

@@ -1,6 +1,11 @@
 ---
 name: sk-tech-flutter
 description: "Orienta Flutter e Dart 3: records, tipos selados, estado (Riverpod/BLoC), arquitetura em camadas, persistência local performática com índices, go_router, isolates e testes. Use para telas, estado ou desempenho no app. NÃO use para design tokens/WCAG (sk-design-system), OpenAPI (sk-api-design) nem segurança no servidor (sk-security)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(flutter test *), Bash(flutter analyze *), Bash(dart test *), Bash(dart analyze *), Bash(dart format --set-exit-if-changed *)
 ---
 

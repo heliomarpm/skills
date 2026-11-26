@@ -1,6 +1,11 @@
 ---
 name: sk-discovery
 description: "ATIVAÇÃO EXPLÍCITA: mapeia repositórios existentes (brownfield/legados) e gera CONTEXT.md, AGENTS.md e artefatos de contexto. Use somente quando o usuário pedir discovery, mapeamento ou criação/atualização desses arquivos. NÃO use em repo novo/vazio (sk-bootstrap) nem para diagnóstico crítico (sk-assessment)."
+license: MIT
+metadata:
+  author: Heliomar P. Marques
+  version: "1.0"
+  repository: https://github.com/heliomarpm/skills
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git status *), Bash(git log *), Bash(git remote *), Bash(git branch *), Bash(git rev-parse *), Bash(git ls-files *)
 ---
