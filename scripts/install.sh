@@ -317,6 +317,13 @@ def relative_file_map(root_dir):
     return mapping
 
 
+def files_equal(file_a, file_b):
+    if os.path.getsize(file_a) != os.path.getsize(file_b):
+        return False
+    with open(file_a, "rb") as fa, open(file_b, "rb") as fb:
+        return fa.read() == fb.read()
+
+
 def skill_dirs_equal(src_dir, dst_dir):
     if os.path.islink(dst_dir) or not os.path.isdir(dst_dir):
         return False
@@ -325,13 +332,35 @@ def skill_dirs_equal(src_dir, dst_dir):
     if set(src_map.keys()) != set(dst_map.keys()):
         return False
     for rel, sfp in src_map.items():
-        dfp = dst_map[rel]
-        if os.path.getsize(sfp) != os.path.getsize(dfp):
+        if not files_equal(sfp, dst_map[rel]):
             return False
-        with open(sfp, "rb") as sf, open(dfp, "rb") as df:
-            if sf.read() != df.read():
-                return False
     return True
+
+
+def sync_skill_dir_in_place(src_dir, dst_dir):
+    norm_dst = os.path.normcase(os.path.abspath(dst_dir))
+    norm_repo = os.path.normcase(os.path.abspath(skills_root))
+    if norm_dst.startswith(norm_repo):
+        raise RuntimeError(f"Refusing to sync inside repository skills directory: {dst_dir}")
+    os.makedirs(dst_dir, exist_ok=True)
+    src_map = relative_file_map(src_dir)
+    dst_map = relative_file_map(dst_dir)
+
+    for rel, sfp in src_map.items():
+        dfp = os.path.join(dst_dir, *rel.split("/"))
+        if rel not in dst_map or not files_equal(sfp, dfp):
+            os.makedirs(os.path.dirname(dfp), exist_ok=True)
+            shutil.copy2(sfp, dfp)
+
+    for rel, dfp in dst_map.items():
+        if rel not in src_map:
+            os.unlink(dfp)
+
+    for r, _, _ in os.walk(dst_dir, topdown=False):
+        if os.path.abspath(r) == os.path.abspath(dst_dir):
+            continue
+        if not os.listdir(r):
+            os.rmdir(r)
 
 
 def remove_entry_safe(entry_path):
@@ -433,8 +462,7 @@ for idx, resolved_target in enumerate(target_list):
                     updated += 1
                     print(f"[SYNC]   {sk}")
                     if not dry_run:
-                        remove_entry_safe(dst)
-                        shutil.copytree(src, dst)
+                        sync_skill_dir_in_place(src, dst)
                     current_managed.append(sk)
                 else:
                     skipped += 1

@@ -282,6 +282,19 @@ function Get-RelativeFileMap {
     return $map
 }
 
+function Test-FileEqual {
+    param([string]$FileA, [string]$FileB)
+    $aInfo = Get-Item -LiteralPath $FileA -Force
+    $bInfo = Get-Item -LiteralPath $FileB -Force
+    if ($aInfo.Length -ne $bInfo.Length) { return $false }
+    $aBytes = [System.IO.File]::ReadAllBytes($FileA)
+    $bBytes = [System.IO.File]::ReadAllBytes($FileB)
+    for ($i = 0; $i -lt $aBytes.Length; $i++) {
+        if ($aBytes[$i] -ne $bBytes[$i]) { return $false }
+    }
+    return $true
+}
+
 function Test-SkillDirEqual {
     param([string]$SrcDir, [string]$DstDir)
     $dstItem = Get-Item -LiteralPath $DstDir -Force -ErrorAction SilentlyContinue
@@ -292,16 +305,61 @@ function Test-SkillDirEqual {
     if ($srcMap.Count -ne $dstMap.Count) { return $false }
     foreach ($rel in $srcMap.Keys) {
         if (-not $dstMap.ContainsKey($rel)) { return $false }
-        $sInfo = Get-Item -LiteralPath $srcMap[$rel] -Force
-        $dInfo = Get-Item -LiteralPath $dstMap[$rel] -Force
-        if ($sInfo.Length -ne $dInfo.Length) { return $false }
-        $sBytes = [System.IO.File]::ReadAllBytes($srcMap[$rel])
-        $dBytes = [System.IO.File]::ReadAllBytes($dstMap[$rel])
-        for ($i = 0; $i -lt $sBytes.Length; $i++) {
-            if ($sBytes[$i] -ne $dBytes[$i]) { return $false }
-        }
+        if (-not (Test-FileEqual -FileA $srcMap[$rel] -FileB $dstMap[$rel])) { return $false }
     }
     return $true
+}
+
+function Sync-SkillDirInPlace {
+    param([string]$SrcDir, [string]$DstDir)
+    $normDst = Normalize-TargetPath -RawPath $DstDir
+    $normRepoSkills = Normalize-TargetPath -RawPath $SkillsRoot
+    if ($normDst.StartsWith($normRepoSkills, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refusing to sync inside repository skills directory: $DstDir"
+    }
+    if (-not (Test-Path -LiteralPath $DstDir)) {
+        New-Item -ItemType Directory -Force -Path $DstDir | Out-Null
+    }
+    $srcMap = Get-RelativeFileMap -RootDir $SrcDir
+    $dstMap = Get-RelativeFileMap -RootDir $DstDir
+
+    foreach ($rel in $srcMap.Keys) {
+        $sFile = $srcMap[$rel]
+        $dFile = Join-Path $DstDir ($rel.Replace('/', '\'))
+        $needsCopy = (-not $dstMap.ContainsKey($rel)) -or (-not (Test-FileEqual -FileA $sFile -FileB $dFile))
+        if ($needsCopy) {
+            $parentDir = Split-Path -Parent $dFile
+            if (-not (Test-Path -LiteralPath $parentDir)) {
+                New-Item -ItemType Directory -Force -Path $parentDir | Out-Null
+            }
+            $copied = $false
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+                try {
+                    [System.IO.File]::Copy($sFile, $dFile, $true)
+                    $copied = $true
+                    break
+                }
+                catch [System.IO.IOException] {
+                    if ($attempt -eq 3) { throw }
+                    Start-Sleep -Milliseconds 150
+                }
+            }
+        }
+    }
+
+    foreach ($rel in $dstMap.Keys) {
+        if (-not $srcMap.ContainsKey($rel)) {
+            Remove-Item -LiteralPath $dstMap[$rel] -Force
+        }
+    }
+
+    $subDirs = @(Get-ChildItem -LiteralPath $DstDir -Recurse -Directory -Force -ErrorAction SilentlyContinue) |
+        Sort-Object { $_.FullName.Length } -Descending
+    foreach ($sub in $subDirs) {
+        if (@(Get-ChildItem -LiteralPath $sub.FullName -Force).Count -eq 0) {
+            Remove-Item -LiteralPath $sub.FullName -Force
+        }
+    }
 }
 
 function Remove-SkillEntrySafe {
@@ -432,8 +490,7 @@ for ($tIdx = 0; $tIdx -lt $TargetList.Count; $tIdx++) {
                     $UpdatedCount++
                     Write-Host "[SYNC]   $sk"
                     if (-not $DryRun) {
-                        Remove-SkillEntrySafe -EntryPath $dst
-                        Copy-Item -LiteralPath $src -Destination $dst -Recurse -Force
+                        Sync-SkillDirInPlace -SrcDir $src -DstDir $dst
                     }
                     [void]$CurrentManaged.Add($sk)
                 }
