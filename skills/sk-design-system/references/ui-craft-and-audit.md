@@ -29,7 +29,20 @@ Em aplicações com várias páginas ou telas, evite conflito visual mantendo do
   - **Secundárias / Acento (`1–2`)**: destaques não concorrentes com o CTA primário.
   - **Neutras (`3–5`)**: fundo de página, superfície de card, textos (primário/secundário) e bordas. Evite `#000000` puro em texto longo sobre branco; prefira tons escuros suaves (`#0f172a` / `#111827`).
   - **Semânticas (`4`)**: `success`, `warning`, `error`, `info` (sempre acompanhadas de ícone ou texto — nunca cor isolada).
-- **Proporção de uso (`60 / 30 / 10`)**: ~`60–70%` neutros e superfícies, ~`20–30%` elementos estruturais e secundários, ~`5–10%` cor de ação/acento.
+- **Proporção de uso (`60 / 30 / 10`) mapeada em tokens semânticos**:
+  - **Adaptação por densidade**: em SaaS e consoles densos, prefira `70 / 25 / 5`; em landing pages, faixas de marca podem ser maiores desde que o CTA principal continue isolado.
+
+| Fatia | Papel na interface | Tokens semânticos |
+| :--- | :--- | :--- |
+| **`60%` Base neutra** | Fundo da página e superfícies principais | `background`, `surface` |
+| **`30%` Estrutura e apoio** | Cards, barras laterais, ações secundárias, texto e bordas | `muted`, `secondary`, `secondary-hover`, `secondary-foreground`, `foreground`, `muted-foreground`, `border`, `border-control` |
+| **`10%` Impacto / Ação** | CTA principal, link ativo, anel de foco e estados pontuais | `primary`, `primary-hover`, `primary-foreground`, `ring` *(e `success`/`warning`/`destructive` só em alertas/estados)* |
+
+- **Protocolo de sugestão no modo `Criar tokens`**: quando o usuário começar do zero ou informar apenas 1 cor de marca/segmento, proponha **2 a 3 direções prontas** (com pares **Claro e Escuro** e aviso para validar contraste na ferramenta) antes de gerar o JSON/CSS final:
+  1. **SaaS Neutro (`70 / 25 / 5`)** — base neutra fria ou quente, secundária neutra (`secondary`) e marca só no CTA (`primary`).
+  2. **Equilibrado Análogo (`60 / 30 / 10`)** — secundária em tom suave próximo da marca para navegação/cards de destaque e `primary` para ação principal.
+  3. **Alto Destaque Complementar (`60 / 30 / 10`)** — base neutra, secundária sobria e acento de alto contraste para o `primary`.
+- **Critério no modo `Auditar`**: sinalize **diluição dos `10%`** quando múltiplos botões sólidos `primary` competem na mesma dobra, fundos extensos usam cor de ação ou `secondary` não se diferencia hierarquicamente de `primary`.
 - **Paridade obrigatória Claro/Escuro**:
   - Nunca assuma que valores de contraste do tema claro valem no escuro.
   - Valide texto normal (`>= 4,5:1`) e secundário/silenciado em **ambos os temas** (texto secundário no tema escuro é a reprovação mais comum).
@@ -69,6 +82,7 @@ Quando o alvo for app nativo/híbrido ou web responsiva em toque:
 Antes de concluir tokens ou componentes:
 - [ ] Zero emojis usados como ícones funcionais; família SVG única e tamanhos tokenizados.
 - [ ] Contraste validado separadamente nos temas **claro** e **escuro** (`>= 4,5:1` texto, `>= 3:1` bordas/ícones).
+- [ ] Proporção `60 / 30 / 10` (ou `70 / 25 / 5` em telas densas) preservada sem diluir o CTA `primary`.
 - [ ] Estados completos definidos (`default`, `hover`, `active`, `focus-visible`, `disabled`/`aria-disabled`, `loading` com skeleton reservado, `empty`/`error`) sem salto de layout.
 - [ ] Navegação por teclado, foco não obscurecido, alternativas a arrastar e `prefers-reduced-motion`.
 - [ ] Alvos de toque, *safe areas* e reflow testados em `320–375 px` e zoom `200%`.

@@ -55,7 +55,7 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 
 **Escalas completas**: tipografia (em `rem`, respeitando o zoom do usuário), espaçamento, raios, elevação, movimento, breakpoints e densidade. Consulte o starter JSON DTCG em [templates/design-tokens-starter.json](./templates/design-tokens-starter.json), o gerador CSS/`@theme` em [scripts/generate-tokens.cjs](./scripts/generate-tokens.cjs) e a implementação CSS completa (claro e escuro) em [examples/tokens-and-components.md](./examples/tokens-and-components.md).
 
-Para direção visual (*Design Dials*), memória hierárquica (`MASTER.md` + `pages/<tela>.md`), proporção cromática `60/30/10`, ícones vetoriais e regras mobile, consulte [references/ui-craft-and-audit.md](./references/ui-craft-and-audit.md). Para mapeamento em **Tailwind CSS v4 (`@theme inline`)**, Container Queries e composição acessível, consulte [references/tailwind-and-shadcn.md](./references/tailwind-and-shadcn.md).
+Para direção visual (*Design Dials*), memória hierárquica (`MASTER.md` + `pages/<tela>.md`), proporção cromática **`60 / 30 / 10`** (ou `70 / 25 / 5` em SaaS/dashboards densos), ícones vetoriais e regras mobile, consulte [references/ui-craft-and-audit.md](./references/ui-craft-and-audit.md). No modo **Criar tokens**, quando não houver paleta fechada ou o usuário informar apenas uma cor de marca, mapeie os tokens nessa proporção e sugira **2 a 3 opções claro/escuro** para escolha. Para mapeamento em **Tailwind CSS v4 (`@theme inline`)**, Container Queries e composição acessível, consulte [references/tailwind-and-shadcn.md](./references/tailwind-and-shadcn.md).
 
 ---
 
@@ -96,7 +96,7 @@ Ferramentas automáticas (axe, Lighthouse, jest-axe) detectam apenas parte dos p
 
 ## 7. Auditoria e migração
 
-**Auditar**: liste os achados com critério WCAG, local (`[arquivo.ext](./caminho/arquivo.ext#L15-L28)`), impacto e correção, com severidade (bloqueia uso, atrapalha, melhoria), seguindo o checklist pré-entrega e paridade claro/escuro de [references/ui-craft-and-audit.md](./references/ui-craft-and-audit.md). Não declare "acessível": o resultado é uma lista de achados.
+**Auditar**: liste os achados com critério WCAG, local (`[arquivo.ext](./caminho/arquivo.ext#L15-L28)`), impacto e correção, com severidade (bloqueia uso, atrapalha, melhoria), seguindo o checklist pré-entrega, a paridade claro/escuro e a checagem de diluição da cor de impacto (`10%`, como múltiplos botões sólidos `primary` competindo na mesma dobra ou fundos extensos usando cor de ação) de [references/ui-craft-and-audit.md](./references/ui-craft-and-audit.md). Não declare "acessível": o resultado é uma lista de achados.
 
 **Migrar para tokens**: encontre valores fixos com `Grep` ou orientando a execução de [scripts/validate-tokens.cjs](./scripts/validate-tokens.cjs) (`node <pasta-da-skill>/scripts/validate-tokens.cjs --dir src/`), mapeie para o token semântico mais próximo e migre por componente com revisão visual nos dois temas.
 
@@ -131,6 +131,7 @@ Se alguma não existir, siga o padrão desta skill sem a integração.
 - **Tokens nomeados pela aparência** (`--blue`): quebram quando a marca muda.
 - **`div` com clique no lugar de `button`**: sem foco, sem teclado, sem papel anunciado.
 - **Cor como único indicador**: viola o critério 1.4.1.
+- **Diluir os `10%` da cor de impacto**: vários botões sólidos `primary` competindo na mesma dobra ou fundos extensos saturados apagam o CTA principal.
 - **Contraste não validado**: textos "discretos" e bordas de campos costumam reprovar.
 - **`pointer-events: none` em desabilitado**: tira tooltips e explicações.
 - **Salto de layout** por conteúdo assíncrono sem dimensões reservadas.
