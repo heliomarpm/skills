@@ -5,6 +5,18 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).        
 
 
+# [1.16.0](https://github.com/heliomarpm/skills/compare/v1.15.0...v1.16.0) (2026-12-04)
+
+
+### Bug Fixes
+
+* **installer:** sincronizar arquivos in-place no modo copy para evitar lock de pasta ([3f670e1](https://github.com/heliomarpm/skills/commit/3f670e1f5076a8cc3001f9a5c5d6b3a145634297))
+
+
+### Features
+
+* **sk-design-system:** detalhar proporção 60/30/10, sugestões de paleta e tokens secondary ([cd2aad9](https://github.com/heliomarpm/skills/commit/cd2aad9ef3ad19a3f2b71d3fb9373612ae172954))
+
 # [1.15.0](https://github.com/heliomarpm/skills/compare/v1.14.1...v1.15.0) (2026-11-23)
 
 
