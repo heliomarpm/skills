@@ -5,6 +5,13 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).        
 
 
+# [1.17.0](https://github.com/heliomarpm/skills/compare/v1.16.0...v1.17.0) (2026-12-15)
+
+
+### Features
+
+* **skills:** exigir testes e bloqueio de secrets no sk-git e confirmação de schema nas stacks ([034f1ce](https://github.com/heliomarpm/skills/commit/034f1ce7eda49c68ae0d67100b7623d102b55760))
+
 # [1.16.0](https://github.com/heliomarpm/skills/compare/v1.15.0...v1.16.0) (2026-12-04)
 
 
