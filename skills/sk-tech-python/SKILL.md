@@ -4,7 +4,7 @@ description: "Orienta Python moderno e tipado: type hints, Pydantic v2, dataclas
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(pytest *), Bash(python -m pytest *), Bash(ruff check *), Bash(ruff format --check *), Bash(mypy *), Bash(uv run pytest *), Bash(uv run ruff *), Bash(uv run mypy *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia `requires-python` no `pyproject.toml` e use só o que a versão suporta: `TaskGroup` e `except*` (3.11); sintaxe PEP 695 (`type X = ...`, `def f[T]()`) e `typing.override` (3.12). Em versões anteriores use `TypeVar` e `Generic`. Recursos novos: confirme na documentação oficial.
 
 **Siga o projeto.** Respeite o framework (FastAPI, Django, Flask), o gerenciador de dependências (uv, Poetry, pip) e as ferramentas de qualidade existentes.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

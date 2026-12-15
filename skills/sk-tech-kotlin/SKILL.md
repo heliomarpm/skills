@@ -4,7 +4,7 @@ description: "Orienta Kotlin moderno (JVM Spring/Ktor e Android Jetpack Compose)
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(gradle test *), Bash(gradle check *), Bash(./gradlew test *), Bash(./gradlew check *), Bash(./gradlew ktlintCheck *), Bash(./gradlew detekt *), Bash(mvn test *), Bash(./mvnw test *)
 ---
@@ -24,6 +24,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão e plataforma.** Leia `build.gradle.kts` / `build.gradle`, `gradle/libs.versions.toml` ou `pom.xml` para confirmar a versão do Kotlin, da JVM e das bibliotecas (Spring Boot, Ktor, Exposed, Coroutines, Jetpack Compose/Room). Use apenas APIs suportadas pela versão do projeto.
 
 **Siga o projeto.** Respeite o estilo funcional ou orientado a objetos, o framework web/UI e a ferramenta de qualidade (`ktlint`, `detekt`) existentes. Para bases majoritariamente Java em Spring Boot, acione `sk-tech-java`.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, Gradle/Maven, tipos, linter (`detekt`/`ktlint`) ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

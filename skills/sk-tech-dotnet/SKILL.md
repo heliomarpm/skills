@@ -4,7 +4,7 @@ description: "Orienta C# e .NET moderno: nullable, records, EF Core eficiente (A
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(dotnet test *), Bash(dotnet build *), Bash(dotnet format *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia `TargetFramework` e `LangVersion` nos `.csproj` ou em `Directory.Build.props` e use só o que eles suportam (por exemplo, o tipo `Lock` e o `HybridCache` pedem versões recentes). Recursos novos ou depreciados (como `WithOpenApi`, em favor do suporte nativo de OpenAPI): confirme na documentação oficial da versão do projeto.
 
 **Siga o projeto.** Respeite a arquitetura, o ORM, os analisadores e as convenções existentes.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

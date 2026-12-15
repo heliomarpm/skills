@@ -4,7 +4,7 @@ description: "Orienta Java moderno e Spring Boot 3: Virtual Threads, records, ti
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(mvn test *), Bash(mvn verify *), Bash(./mvnw test *), Bash(./mvnw verify *), Bash(gradle test *), Bash(gradle check *), Bash(./gradlew test *), Bash(./gradlew check *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia a versão do Java (`release`, toolchain) e do Spring Boot no `pom.xml` ou `build.gradle` e use só o que elas suportam: records (16), tipos selados (17), `switch` com padrões e Virtual Threads (21), propriedade de Virtual Threads do Spring (Boot 3.2). Pinning por `synchronized`, Scoped Values e recursos em preview mudam entre versões do JDK: **confirme na documentação oficial**.
 
 **Siga o projeto.** Respeite a arquitetura em camadas, a ferramenta de build e as convenções existentes.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

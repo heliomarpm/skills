@@ -4,7 +4,7 @@ description: "Orienta React Native e Expo: New Architecture, navegação tipada,
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx tsc *), Bash(npx jest *), Bash(npx eslint *), Bash(npx expo-doctor *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *)
 ---
@@ -24,6 +24,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Ambiente e arquitetura.** Leia `package.json`, `app.json` / `app.config.*`, `tsconfig.json` e pasta `ios/`/`android/` (quando existir) para confirmar: React Native vs Expo (managed vs CNG/bare), roteador (`expo-router` vs `@react-navigation/*`) e habilitação da *New Architecture* (Fabric / TurboModules / Hermes). Use apenas APIs compatíveis com as versões instaladas e delegue tipagem estrita ao `sk-tech-typescript`.
 
 **Alterações nativas pedem cautela.** Permissões em `Info.plist`/`AndroidManifest.xml`, *config plugins* e módulos nativos exigem novo prebuild ou build nativo: sinalize antes de exigir recompilação binária ou instalar bibliotecas com código nativo.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de tipos, bundler (Metro), lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

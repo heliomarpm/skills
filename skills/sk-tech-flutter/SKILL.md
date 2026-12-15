@@ -4,7 +4,7 @@ description: "Orienta Flutter e Dart 3: records, tipos selados, estado (Riverpod
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(flutter test *), Bash(flutter analyze *), Bash(dart test *), Bash(dart analyze *), Bash(dart format --set-exit-if-changed *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia o SDK do Dart e do Flutter no `pubspec.yaml` e a versão do pacote de estado em uso. As APIs do Riverpod, do `go_router` e dos geradores de código mudam entre versões principais: **confirme na documentação oficial da versão do projeto** antes de aplicar um exemplo.
 
 **Siga o projeto.** Respeite a solução de estado (Riverpod, BLoC), a estrutura de pastas e o sistema de design existentes.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

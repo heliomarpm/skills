@@ -21,6 +21,7 @@ Contrato comum das 39 skills `sk-*`. No modo plugin, este arquivo é instalado c
 - Ao atingir o limite, pare imediatamente, apresente comando executado, erro exato e hipóteses já descartadas, e aguarde decisão do usuário antes de tentar outra abordagem.
 
 ## 5. Consultas de banco e índices
+- **Pergunte antes de alterar schemas do banco**: criar, alterar ou remover tabelas, colunas, constraints, tipos, entidades mapeadas ou migrations exige confirmação explícita do usuário antes de editar ou gerar DDL/migrations.
 - Toda nova consulta SQL/ORM ou acesso a banco documental deve evitar `SELECT *`, N+1 e varreduras completas (*seq scan* / `COLLSCAN` / `Scan`).
 - Entregue sempre o DDL ou script de migration dos **índices adequados** aos filtros, junções e ordenações da consulta proposta, acompanhado do script de rollback (`DROP INDEX` ou equivalente).
 

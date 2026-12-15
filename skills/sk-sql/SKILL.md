@@ -4,7 +4,7 @@ description: "Orienta modelagem relacional, SQL performático com índices obrig
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob
 ---
@@ -23,7 +23,7 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 
 **Dialeto.** Detecte o banco e a ferramenta de migração do projeto (Flyway, Liquibase, Prisma, Entity Framework, Alembic etc.) e siga-os. Os exemplos são PostgreSQL; a skill indica o que não é portável.
 
-**Operações destrutivas.** Nenhum DDL ou DML destrutivo sem pedido explícito. Dados reais em desenvolvimento são mascarados.
+**Alteração de schema e operações destrutivas.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco (tabelas, colunas, constraints, tipos ou migrations) e nunca execute DDL ou DML destrutivo sem pedido explícito. Dados reais em desenvolvimento são mascarados.
 
 **Evidência.** Recomendações de desempenho citam o plano, a estatística ou a medição observada. Sem dado, é hipótese; não invente ganhos percentuais.
 

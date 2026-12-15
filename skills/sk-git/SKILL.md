@@ -4,7 +4,7 @@ description: "Orienta e executa fluxos Git com segurança: commits atômicos/Con
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git branch *), Bash(git switch *), Bash(git add *), Bash(git commit *), Bash(git fetch *), Bash(git rev-parse *), Bash(git merge-base *), Bash(git symbolic-ref *), Bash(git remote *), Bash(git reflog *), Bash(gh auth status), Bash(gh pr create *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr checks *), Bash(gh pr list *)
 ---
@@ -35,7 +35,9 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 | `git config --global` | Pergunte antes; prefira `--local` |
 | `gh pr merge`, `gh pr close`, `gh release` | Só se o usuário pedir |
 
-**Segredos.** Antes de commitar, confira o que está staged (`.env`, chaves, tokens, binários grandes) e o `.gitignore`. Se um segredo já foi commitado, trate-o como comprometido: a credencial deve ser rotacionada (veja `sk-security`) e só depois se considera reescrever o histórico.
+**Testes antes de commitar.** Sempre rode a suíte de testes do projeto antes de criar um commit (conforme os manifestos do repositório ou via `sk-testing`). Nunca commite com testes falhando; se não houver suíte configurada ou não for possível executá-la no ambiente, informe explicitamente e aguarde confirmação antes de commitar.
+
+**Segredos e API keys.** Nunca commite secrets, API keys, credenciais, arquivos `.env`, chaves privadas ou tokens. Antes de commitar, confira o que está staged (`git diff --staged`, `.env`, chaves, tokens, binários grandes) e o `.gitignore`; se detectar qualquer segredo, interrompa o commit imediatamente e remova-o do stage. Se um segredo já foi commitado, trate-o como comprometido: a credencial deve ser rotacionada (veja `sk-security`) e só depois se considera reescrever o histórico.
 
 **Não interativo.** Evite o que abre editor, paginador ou prompt: use `git --no-pager`, `GIT_EDITOR=true` para continuar operações e `-F arquivo` para mensagens. `git rebase -i` e `git add -p` não funcionam para um agente (seção 5).
 
@@ -89,7 +91,7 @@ Refs: T-005
 Closes #142
 ```
 
-**Antes de commitar**: `git status` e `git diff --staged`, stage por caminho, sem segredos e sem arquivos gerados. Escreva a mensagem num arquivo temporário (fora do repositório, criado com `Write`) e use `git commit -F <arquivo>`.
+**Antes de commitar**: rode a suíte de testes do projeto, confira `git status` e `git diff --staged`, faça stage por caminho e valide que não há secrets, API keys nem arquivos gerados. Escreva a mensagem num arquivo temporário (fora do repositório, criado com `Write`) e use `git commit -F <arquivo>`.
 
 ---
 
@@ -195,7 +197,8 @@ Se alguma não existir, siga o padrão desta skill sem a integração.
 ## 11. Armadilhas
 
 - **`git add -A` indiscriminado**: leva `.env` e binários para o commit.
-- **Commit com segredo**: apagar no commit seguinte não remove do histórico.
+- **Commitar sem rodar testes**: introduz regressões silenciosas no histórico.
+- **Commit com secrets ou API keys**: apagar no commit seguinte não remove do histórico.
 - **Rebase de branch compartilhada**: reescreve o trabalho dos colegas.
 - **`push --force` sem `--force-with-lease`**: sobrescreve commits alheios.
 - **`--no-verify`**: contorna a proteção que o projeto definiu.
@@ -211,6 +214,6 @@ Se alguma não existir, siga o padrão desta skill sem a integração.
 
 1. Assinatura na primeira mensagem (seção 0) e o modo usado (seção 1).
 2. Convenções detectadas (estratégia, política de integração, formato de commit) em uma linha.
-3. Para commits e PRs: a mensagem ou o texto proposto, os arquivos incluídos e o resultado da execução (ou o que falta confirmar).
+3. Para commits e PRs: a mensagem ou o texto proposto, os arquivos incluídos, o resultado dos testes executados antes do commit (ou motivo e confirmação caso não executados) e o resultado da execução (ou o que falta confirmar).
 4. Para reescrita de histórico: o ponto de retorno criado e o que mudou.
 5. Pendências e confirmações necessárias (push, force, merge).

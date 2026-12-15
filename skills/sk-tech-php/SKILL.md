@@ -4,7 +4,7 @@ description: "Orienta PHP moderno (puro, Laravel, Symfony): strict_types, tipage
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(composer test *), Bash(vendor/bin/phpunit *), Bash(vendor/bin/pest *), Bash(vendor/bin/phpstan *), Bash(vendor/bin/php-cs-fixer fix --dry-run *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia `require.php` no `composer.json` e use só o que a versão suporta: propriedades `readonly` e enums (8.1), classes `readonly` (8.2), *property hooks* e visibilidade assimétrica (8.4). Em versões anteriores, valide no construtor. Recursos novos: confirme na documentação oficial.
 
 **Siga o projeto.** Respeite o framework, o padrão de estilo (PSR-12 ou PER) e o nível do PHPStan já adotados.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

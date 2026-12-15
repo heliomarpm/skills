@@ -4,7 +4,7 @@ description: "Orienta Go idiomático: interfaces mínimas, context.Context em I/
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(go test *), Bash(go build *), Bash(go vet *), Bash(gofmt -l *), Bash(golangci-lint *)
 ---
@@ -22,6 +22,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão.** Leia as diretivas `go` e `toolchain` do `go.mod` e use só o que a versão suporta (por exemplo, roteamento com método e parâmetros no `ServeMux` e a variável de laço por iteração são do 1.22). Recursos novos: confirme na documentação oficial.
 
 **Siga o projeto.** Respeite a estrutura de pacotes, o roteador e o logger existentes; `gofmt` e `golangci-lint` são obrigatórios.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, tipos, build, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 

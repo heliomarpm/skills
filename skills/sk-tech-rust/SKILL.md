@@ -4,7 +4,7 @@ description: "Orienta Rust idiomático: ownership/borrowing, erros com thiserror
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(cargo test *), Bash(cargo check *), Bash(cargo build *), Bash(cargo clippy *), Bash(cargo fmt --check *), Bash(cargo audit)
 ---
@@ -24,6 +24,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão e manifesto.** Leia `Cargo.toml` (`edition`, `rust-version`/MSRV, *workspace members*, features) e `Cargo.lock` antes de propor APIs ou crates. Use apenas recursos compatíveis com a edition e a MSRV do projeto.
 
 **Siga o projeto.** Respeite o runtime assíncrono (`tokio`), framework HTTP (`axum`, `actix-web`), camada de dados (`sqlx`, `diesel`, `sea-orm`) e estrutura de módulos existentes. Nunca adicione crates novas sem pedir antes.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros do *borrow checker*, tipos, `clippy` ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato do compilador, as assinaturas tentadas e a causa provável, e peça direção ao usuário.
 

@@ -4,7 +4,7 @@ description: "Orienta Ionic 7/8 + Capacitor (iOS, Android e Web): ciclo ionView*
 license: MIT
 metadata:
   author: Heliomar P. Marques
-  version: "1.0"
+  version: "1.1"
   repository: https://github.com/heliomarpm/skills
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(npx cap doctor *), Bash(npx tsc *), Bash(npx vitest *), Bash(npx jest *), Bash(npx eslint *), Bash(npm test *), Bash(npm run test *), Bash(npm run lint *), Bash(npm run typecheck *), Bash(npm run build *), Bash(pnpm test *), Bash(pnpm run test *), Bash(pnpm run lint *), Bash(pnpm run typecheck *), Bash(pnpm run build *)
 ---
@@ -24,6 +24,8 @@ As mensagens seguintes do mesmo fluxo não repetem a assinatura.
 **Versão e framework hospedeiro.** Leia `@ionic/angular`, `@ionic/react` ou `@ionic/vue`, `@capacitor/core` e `capacitor.config.*` no projeto antes de editar. APIs de standalone components, `addIcons`, roteamento e Capacitor 5/6/7 mudam entre versões: confirme compatibilidade no projeto e delegue reatividade base ao `sk-tech-angular`, `sk-tech-react` ou `sk-tech-vue` (e tipos ao `sk-tech-typescript`).
 
 **Sincronização nativa pede atenção.** Alterações em plugins nativos, `Info.plist`, `AndroidManifest.xml` e `npx cap sync` impactam código nativo iOS/Android: confirme alterações fora da camada web e peça aprovação antes de instalar novos plugins nativos.
+
+**Schema de banco.** Pergunte e aguarde confirmação explícita do usuário antes de alterar schemas do banco de dados (tabelas, colunas, constraints, entidades mapeadas ou migrations).
 
 **Timebox e Circuit Breaker.** Ao corrigir erros de compilação, build web/nativo, tipos, lint ou testes, pare após **3 tentativas consecutivas** sobre a mesma falha. Informe o erro exato, o que foi tentado e a causa provável, e peça direção ao usuário.
 
